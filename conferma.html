@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germoglio · Email confermata</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAFAF6; color: #26302A; min-height: 100vh; display: grid; place-items: center; }
+  .card { max-width: 420px; margin: 24px; background: #fff; border: 1px solid #E7EAE2; border-radius: 24px; padding: 36px 28px; text-align: center; }
+  .icon { width: 72px; height: 72px; border-radius: 50%; background: #E3EDE1; display: grid; place-items: center; margin: 0 auto 18px; font-size: 36px; }
+  h1 { font-family: Georgia, serif; color: #44684A; font-size: 1.7rem; margin: 0 0 10px; }
+  p { color: #5B665F; line-height: 1.6; margin: 0; }
+  .err .icon { background: #F7E3E0; }
+  .err h1 { color: #B5524A; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="icon">🌱</div>
+  <h1>Email confermata!</h1>
+  <p>Il tuo account Germoglio è attivo. Torna nell'app e accedi con la tua email e la password.</p>
+</div>
+<script>
+  // Se il link è scaduto o già usato, Supabase lo indica nell'indirizzo
+  var q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  if (q.get('error')) {
+    var c = document.getElementById('card');
+    c.className = 'card err';
+    c.innerHTML = '<div class="icon">⚠️</div><h1>Link non valido</h1><p>Il link è scaduto o è già stato usato. Se non riesci ad accedere, apri l\'app e registrati di nuovo oppure usa "Password dimenticata".</p>';
+  }
+</script>
+</body>
+</html>
